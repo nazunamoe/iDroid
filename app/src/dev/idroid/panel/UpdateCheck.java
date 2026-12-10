@@ -61,8 +61,17 @@ final class UpdateCheck {
 
     private UpdateCheck() {}
 
+    /**
+     * Whether a start of the app asks GitHub for a newer release. Off in these builds: a build
+     * made from a clone without the project's tags is versioned 0.0-unknown, so every start
+     * would offer the project's release (and its APK, signed with another key). The settings'
+     * check stays, for the user who asks.
+     */
+    private static final boolean CHECK_AT_LAUNCH = false;
+
     /** At a start of the app (an activity's onCreate): a newer release the user has not put off is offered. */
     static void onLaunch(Activity a) {
+        if (!CHECK_AT_LAUNCH) return;
         showOn = new java.lang.ref.WeakReference<>(a);
         if (launched) {
             showPending();

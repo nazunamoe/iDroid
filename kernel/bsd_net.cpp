@@ -199,7 +199,7 @@ Sys open_socket(int domain, int type, int protocol) {
     set_inert_ctl(pair[0], true);
     return Sys::ok(pair[0]);
   }
-  ILOG(kMissing, "socket domain %d type %d protocol %d", domain, type, protocol);
+  ILOG(kMissing, "socket domain %d type %d protocol %d (%s)", domain, type, protocol, g_exe_path);
   return Sys::fail(d::EAFNOSUPPORT_);
 }
 

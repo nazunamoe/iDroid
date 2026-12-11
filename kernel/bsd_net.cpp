@@ -480,6 +480,7 @@ Sys socket_option(int fd, const uint64_t* a, bool get) {
   }
   const bool out_if = get && level == IPPROTO_IP && opt == kIpOutIf;
   bool nosigpipe = false;
+  bool policy = false;  // advisory Darwin options: set is accepted, get answers 0
   bool is_timeval = false;
   if (level == 0xffff) {
     level = SOL_SOCKET;
@@ -497,6 +498,13 @@ Sys socket_option(int fd, const uint64_t* a, bool get) {
       case 0x1022:
         if (!get) return Sys::ok();  // send uses MSG_NOSIGNAL
         nosigpipe = true;
+        break;
+      // SO_RESTRICTIONS (interfaces a socket may not use) and SO_OPPORTUNISTIC (traffic
+      // that yields to others): Darwin's network policy, which the one interface here has
+      // nothing to apply to. lockdownd closes its listener where SO_RESTRICTIONS fails.
+      case 0x1081: case 0x1102:
+        if (!get) return Sys::ok();
+        policy = true;
         break;
       default: return Sys::fail(d::ENOPROTOOPT_);
     }
@@ -539,13 +547,15 @@ Sys socket_option(int fd, const uint64_t* a, bool get) {
   }
   if (!vm::range_in_guest(a[4], sizeof(socklen_t))) return Sys::fail(d::EFAULT_);
   auto* len = gp<socklen_t>(a[4]);
-  if (out_if || nosigpipe || (level == SOL_SOCKET && opt == SO_ERROR)) {
+  if (out_if || nosigpipe || policy || (level == SOL_SOCKET && opt == SO_ERROR)) {
     if (!vm::range_in_guest(a[3], sizeof(int))) return Sys::fail(d::EFAULT_);
     if (*len < sizeof(int)) return Sys::fail(d::EINVAL_);
     int value = 0;
     *len = sizeof value;
     if (nosigpipe) {
       value = 1;
+    } else if (policy) {
+      value = 0;
     } else if (out_if) {
       // Network.framework associates a connected socket with its NECP path.
       sockaddr_storage peer{};

@@ -233,6 +233,8 @@
     <string name="theme_system">시스템 설정 따르기</string>
     <string name="theme_light">라이트 모드</string>
     <string name="theme_dark">다크 모드</string>
+    <string name="settings_color_style">동적 색상</string>
+    <string name="settings_color_style_detail">기본 녹색 대신 배경화면 색상(Monet) 사용</string>
     <string name="settings_device">기기</string>
     <string name="settings_device_current">지금 실행 중</string>
     <string name="settings_device_switch">%1$s(으)로 전환할까요?</string>
@@ -263,6 +265,7 @@
     <string name="settings_delete_system_choose">어떤 시스템을 삭제할까요?</string>
     <string name="settings_delete_system_confirm">%2$s의 %1$s 시스템을 삭제할까요?</string>
     <string name="settings_delete_system_confirm_detail">앱과 데이터도 함께 삭제됩니다. %1$s을(를) 다시 사용하려면 펌웨어를 다시 내려받아 준비해야 합니다.</string>
+    <string name="settings_delete_tv_confirm_detail">앱과 데이터도 함께 삭제됩니다. Apple TV를 다시 사용하려면 컴퓨터에서 tvOS를 가져와야 합니다.</string>
     <string name="settings_delete_system_running">먼저 %1$s의 전원을 끕니다.</string>
     <string name="settings_delete_system_delete">삭제</string>
     <string name="settings_delete_system_done">시스템 삭제됨: %1$s 확보</string>
